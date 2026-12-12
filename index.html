@@ -1,540 +1,320 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>Aditya Balotra — Software Developer</title>
-
-    <meta
-        name="description"
-        content="Aditya Balotra — software developer and builder. Selected projects, experiments, and things I've built."
-    >
-
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aditya Balotra</title>
+<meta name="description" content="Things Aditya Balotra has built: the MathVault backend, a Rubik's cube solver, an IR remote cloner and more.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Crect width='3' height='3' fill='%23000'/%3E%3Crect x='.1' y='.1' width='.8' height='.8' fill='%230047ab'/%3E%3Crect x='1.1' y='1.1' width='.8' height='.8' fill='%23ffd500'/%3E%3Crect x='2.1' y='2.1' width='.8' height='.8' fill='%23c1121f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0b26;--ink:#f4f3ff;--soft:#b9b6dc;--blue:#2f7bff;--red:#ff3b52;--green:#1fd97a;--orange:#ff7a1a;--yellow:#ffd500;--accent:#8a6bff;
+--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{color:var(--ink);font:17px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+h1,h2{font-family:var(--display);font-weight:800;line-height:.9;letter-spacing:-.025em}
+h1{font-size:clamp(3.8rem,11vw,10rem);text-shadow:0 8px 40px #0d0b26}
+h2{font-size:clamp(1.9rem,3.7vw,3.1rem);overflow-wrap:anywhere}
+.backdrop{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.glow{position:absolute;left:50%;top:50%;width:110vmax;height:110vmax;margin:-55vmax;background:radial-gradient(circle,var(--accent) 0,transparent 55%);opacity:.34;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.view{position:absolute;inset:0;perspective:1800px;--s:min(17vmin,170px);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.cube,.cubie{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.face{position:absolute;width:var(--s);height:var(--s);left:calc(var(--s)/-2);top:calc(var(--s)/-2);background:#05040f;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:4%;border-radius:7%}
+.face i{display:block;width:100%;height:100%;border-radius:14%;box-shadow:inset 0 0 calc(var(--s)*.18) #0000004d,inset 0 3px 0 #ffffff66}
+main{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:0 clamp(18px,5vw,64px)}
+section,.hero,footer{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:6vh 0 100px}
+section.right{align-items:flex-end}
+.hero p{font:500 clamp(1.35rem,2.4vw,2rem)/1.3 var(--display);margin-top:28px;max-width:20ch}
+.hero .note{font:400 1rem/1.6 var(--body);color:var(--soft);max-width:36ch;margin-top:16px}
+.panel{width:min(520px,100%);padding:clamp(24px,3.4vw,44px);border-radius:28px;background:#141136d1;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 30px 80px -20px #000a,0 0 70px -30px var(--c)}
+.panel p{margin-top:14px}
+.panel.featured{background:linear-gradient(155deg,#1553d6e8,#0b2670e8);width:min(580px,100%)}
+.title{display:flex;gap:18px;align-items:center}
+.sticker{flex:none;width:clamp(30px,3.4vw,46px);aspect-ratio:1;border-radius:10px;background:var(--c);box-shadow:inset 0 3px 0 #ffffff70,0 0 30px var(--c)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:22px}
+.tags li{font-size:.88rem;padding:4px 13px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff26}
+.points{list-style:none;margin-top:20px}
+.points li{padding:8px 0;line-height:1.5;border-top:1px solid #ffffff2e}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.links a,button{font:600 .95rem var(--body);cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:8px 22px;border-radius:999px;border:1px solid #ffffff4d;background:#ffffff0f;color:var(--ink);transition:transform .15s,background .15s}
+.links a:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.links a:hover,button:hover{transform:translateY(-2px);background:var(--c,var(--accent));border-color:transparent;color:#0d0b26}
+.wave{margin-top:22px;background:#05040f;border-radius:16px;padding:16px}
+.wave svg{display:block;width:100%;height:70px;filter:drop-shadow(0 0 6px var(--green))}
+.wave div{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;font-size:.92rem}
+pre{margin-top:22px;background:#05040f;border-radius:16px;padding:16px 18px;overflow-x:auto;font-size:.9rem;color:#ffd3ad}
+footer{align-items:center;text-align:center;justify-content:flex-end;padding-bottom:130px}
+footer h2{text-shadow:0 8px 40px #0d0b26}
+footer .links{justify-content:center}
+footer .links a{background:#0d0b26e6}
+footer .links a:first-child{background:var(--ink)}
+.progress{position:fixed;left:0;top:0;right:0;height:5px;z-index:3}
+.progress b{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--orange),var(--yellow),var(--green),var(--blue));transform-origin:left;transform:scaleX(0)}
+.dock{position:fixed;z-index:3;left:0;right:0;bottom:12px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.hud{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:8px;border-radius:999px;background:#141136eb;border:1px solid #ffffff26;white-space:nowrap}
+.hud button{min-height:38px;padding:4px 16px}
+.count{font-size:.9rem;font-variant-numeric:tabular-nums;min-width:10em;text-align:center}
+@media (max-width:860px){
+ .view{--s:19vw}
+ .panel{background:#141136c4;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+ .panel.featured{background:linear-gradient(155deg,#1553d6db,#0b2670db)}
+ section,section.right{align-items:stretch;justify-content:flex-end;padding:44vh 0 90px}
+ .panel,.panel.featured{width:100%}
+ .hero{justify-content:flex-end;padding-bottom:100px}
+ h2{font-size:2rem}
+ .count{min-width:0;font-size:.82rem;padding-left:8px}
+ .hud .count{width:9em;overflow:hidden;text-overflow:ellipsis}
+}
+@media (prefers-reduced-motion:reduce){.view,.glow{transition:none}}
+.secret{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;padding:6px 10px;border-radius:12px;background:#0d0b26d9}
+.secret span{display:flex;gap:2px}
+.secret i{font:800 .8rem/1 var(--display);font-style:normal;width:15px;height:19px;display:grid;place-items:center;border-radius:4px;background:#ffffff1f;color:transparent}
+.secret i.on{background:var(--k);color:#05040f;animation:flip .5s}
+@keyframes flip{from{transform:rotateX(90deg)}}
+.demo{margin-top:22px;background:#05040f;border-radius:16px;padding:16px}
+.demo code{font-size:.88rem;color:#ffd3ad}
+.demo button{min-height:40px}
+.bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:.92rem}
+.sems{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.sems button{justify-content:center;padding:0;min-width:0}
+.sems button[aria-pressed=true]{background:var(--ink);color:#0d0b26}
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.shelf span{padding:10px 12px;border-radius:10px;background:#ffffff12;font-size:.9rem;animation:flip .45s}
+.tape{display:flex;gap:6px;justify-content:space-between;overflow:hidden}
+.tape span{flex:1;text-align:center;font:800 1rem/2.4 var(--display);border-radius:8px;background:#ffffff12;color:var(--soft);white-space:nowrap}
+.tape span.now{background:var(--red);color:#05040f}
+.row{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.9rem}
+.row span{width:5.5em}
+.row i{flex:1;height:8px;border-radius:4px;background:#ffffff1f;overflow:hidden}
+.row b{display:block;height:100%;background:var(--orange);transform:scaleX(0);transform-origin:left}
+.run .row b{transform:scaleX(1);transition:transform 1.4s ease-out}
+.run .row+.row b{transition-delay:.9s}
+#clock{display:block;width:100%;max-width:280px;margin:0 auto}
+#clock .seg{fill:#ffffff12}
+#clock .seg.on{fill:var(--yellow);filter:drop-shadow(0 0 4px var(--yellow))}
+#clock.ringing{animation:ring .25s steps(2) 10}
+@keyframes ring{50%{opacity:.15}}
+section,.hero{padding-bottom:130px}
+footer{padding-bottom:150px}
+@media (max-width:860px){.secret{gap:6px;max-width:94vw}body.mid .hud{display:none}.secret i{width:12px;height:16px;font-size:.65rem}.hero{padding-bottom:140px}}
+@media (prefers-reduced-motion:reduce){.secret i,.shelf span,#clock{animation:none!important}}
+</style>
 </head>
-
 <body>
-
-    <!-- Background -->
-    <div class="background-grid"></div>
-    <div class="noise"></div>
-
-    <!-- Navigation -->
-    <header class="navbar">
-        <a href="#" class="logo">AB<span>.</span></a>
-
-        <nav>
-            <a href="#work">Work</a>
-            <a href="#about">About</a>
-            <a href="https://github.com/aditya7balotra"
-               target="_blank"
-               rel="noopener noreferrer">
-                GitHub ↗
-            </a>
-        </nav>
-    </header>
-
-
-    <main>
-
-        <!-- ================= HERO ================= -->
-
-        <section class="hero">
-
-            <div class="hero-content">
-
-                <p class="eyebrow">
-                    SOFTWARE DEVELOPER · BUILDER
-                </p>
-
-                <h1>
-                    I like building
-                    <span>things that work.</span>
-                </h1>
-
-                <p class="hero-description">
-                    I'm Aditya — a developer who enjoys turning ideas
-                    into useful software, experimenting with technology,
-                    and understanding how things work underneath.
-                </p>
-
-                <div class="hero-actions">
-
-                    <a href="#work" class="button button-primary">
-                        Explore my work
-                        <span>↓</span>
-                    </a>
-
-                    <a
-                        href="https://github.com/aditya7balotra"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="button button-secondary"
-                    >
-                        GitHub ↗
-                    </a>
-
-                </div>
-
-            </div>
-
-            <div class="hero-side">
-
-                <div class="status">
-                    <span class="status-dot"></span>
-                    <span>Available for opportunities</span>
-                </div>
-
-                <div class="hero-mark">
-                    <span>01</span>
-                    <span>BUILD</span>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ================= WORK ================= -->
-
-        <section id="work" class="work-section">
-
-            <div class="section-heading">
-
-                <div>
-                    <p class="section-number">01 / SELECTED WORK</p>
-
-                    <h2>
-                        Things I've<br>
-                        <span>built.</span>
-                    </h2>
-                </div>
-
-                <p class="section-intro">
-                    A selection of projects that represent the kind of
-                    things I enjoy working on — from real products to
-                    technical experiments.
-                </p>
-
-            </div>
-
-
-            <!-- FEATURED PROJECT -->
-
-            <article class="project featured-project">
-
-                <div class="project-number">
-                    01
-                </div>
-
-                <div class="project-content">
-
-                    <div class="project-meta">
-                        <span class="project-type">LIVE PRODUCT</span>
-                        <span class="project-status">● ONLINE</span>
-                    </div>
-
-                    <h3>MathVault</h3>
-
-                    <p>
-                        A resource platform built for B.Sc. Mathematics
-                        students at Delhi University. It brings together
-                        notes, previous-year papers, syllabus material
-                        and other academic resources in one place.
-                    </p>
-
-                    <div class="tech-stack">
-                        <span>Web Platform</span>
-                        <span>Education</span>
-                        <span>Full Stack</span>
-                    </div>
-
-                    <div class="project-links">
-
-                        <a
-                            href="https://www.xuzu.in/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            Visit website ↗
-                        </a>
-
-                    </div>
-
-                </div>
-
-                <div class="project-visual mathvault-visual">
-                    <div class="visual-window">
-
-                        <div class="window-top">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </div>
-
-                        <div class="visual-content">
-                            <div class="visual-label">MATHVAULT</div>
-
-                            <div class="visual-title">
-                                Mathematics,<br>
-                                organized.
-                            </div>
-
-                            <div class="visual-lines">
-                                <i></i>
-                                <i></i>
-                                <i></i>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-            </article>
-
-
-            <!-- PROJECT GRID -->
-
-            <div class="project-grid">
-
-
-                <!-- RUBIK -->
-
-                <article class="project">
-
-                    <div class="project-number">
-                        02
-                    </div>
-
-                    <div class="project-content">
-
-                        <div class="project-meta">
-                            <span class="project-type">
-                                OPEN SOURCE
-                            </span>
-                        </div>
-
-                        <h3>Rubik</h3>
-
-                        <p>
-                            A virtual Rubik's Cube implementation with
-                            cube simulation and solving algorithms,
-                            built with an emphasis on understandable
-                            algorithmic logic.
-                        </p>
-
-                        <div class="tech-stack">
-                            <span>Python</span>
-                            <span>Algorithms</span>
-                            <span>Mathematics</span>
-                        </div>
-
-                        <div class="project-links">
-
-                            <a
-                                href="https://github.com/aditya7balotra/rubik"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                View repository ↗
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- IRCOPY -->
-
-                <article class="project">
-
-                    <div class="project-number">
-                        03
-                    </div>
-
-                    <div class="project-content">
-
-                        <div class="project-meta">
-                            <span class="project-type">
-                                HARDWARE / SOFTWARE
-                            </span>
-                        </div>
-
-                        <h3>IRcopy</h3>
-
-                        <p>
-                            An experimental universal infrared remote
-                            cloner — exploring the interaction between
-                            software and physical hardware.
-                        </p>
-
-                        <div class="tech-stack">
-                            <span>Arduino</span>
-                            <span>IR</span>
-                            <span>Embedded</span>
-                        </div>
-
-                        <div class="project-links">
-
-                            <a
-                                href="https://github.com/aditya7balotra/IRcopy"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                View repository ↗
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- ANDROID HUSTLE -->
-
-                <article class="project">
-
-                    <div class="project-number">
-                        04
-                    </div>
-
-                    <div class="project-content">
-
-                        <div class="project-meta">
-                            <span class="project-type">
-                                AUTOMATION
-                            </span>
-                        </div>
-
-                        <h3>androidHustle</h3>
-
-                        <p>
-                            A collection of Android device automation
-                            utilities built around ADB, designed to
-                            automate repetitive interactions with
-                            connected Android devices.
-                        </p>
-
-                        <div class="tech-stack">
-                            <span>Python</span>
-                            <span>ADB</span>
-                            <span>Automation</span>
-                        </div>
-
-                        <div class="project-links">
-
-                            <a
-                                href="https://github.com/aditya7balotra/androidHustle"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                View repository ↗
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- DIGITAL CLOCK -->
-
-                <article class="project">
-
-                    <div class="project-number">
-                        05
-                    </div>
-
-                    <div class="project-content">
-
-                        <div class="project-meta">
-                            <span class="project-type">
-                                EXPERIMENT
-                            </span>
-                        </div>
-
-                        <h3>Digital Clock</h3>
-
-                        <p>
-                            A compact hardware-oriented project focused
-                            on implementing a digital clock and working
-                            with low-level programming concepts.
-                        </p>
-
-                        <div class="tech-stack">
-                            <span>C++</span>
-                            <span>Embedded</span>
-                            <span>Hardware</span>
-                        </div>
-
-                        <div class="project-links">
-
-                            <a
-                                href="https://github.com/aditya7balotra/digitalClock"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                View repository ↗
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- ================= ABOUT ================= -->
-
-        <section id="about" class="about-section">
-
-            <div class="section-heading">
-
-                <div>
-                    <p class="section-number">02 / ABOUT</p>
-
-                    <h2>
-                        Curious by<br>
-                        <span>default.</span>
-                    </h2>
-                </div>
-
-            </div>
-
-
-            <div class="about-content">
-
-                <div class="about-main">
-
-                    <p class="large-text">
-                        I enjoy building software, but I'm equally
-                        interested in understanding what's happening
-                        underneath it.
-                    </p>
-
-                    <p>
-                        My projects tend to jump across different areas —
-                        web applications, automation, algorithms,
-                        mathematics and hardware. The common thread is
-                        curiosity and the desire to build something
-                        useful or learn something new.
-                    </p>
-
-                </div>
-
-
-                <div class="about-details">
-
-                    <div class="detail">
-
-                        <span>FOCUS</span>
-
-                        <p>
-                            Software<br>
-                            Systems<br>
-                            Problem Solving
-                        </p>
-
-                    </div>
-
-
-                    <div class="detail">
-
-                        <span>TOOLS</span>
-
-                        <p>
-                            Python<br>
-                            
-                            C++<br>
-                            SQL
-                        </p>
-
-                    </div>
-
-
-                    <div class="detail">
-
-                        <span>ELSEWHERE</span>
-
-                        <p>
-                            <a
-                                href="https://github.com/aditya7balotra"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                GitHub ↗
-                            </a>
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ================= CONTACT ================= -->
-
-        <section class="contact-section">
-
-            <p class="section-number">
-                03 / GET IN TOUCH
-            </p>
-
-            <h2>
-                Have something<br>
-                <span>interesting?</span>
-            </h2>
-
-            <p>
-                I'm always interested in interesting ideas,
-                collaborations and things worth building.
-            </p>
-
-            <a
-                href="https://github.com/aditya7balotra"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="contact-link"
-            >
-                Find me on GitHub ↗
-            </a>
-
-        </section>
-
-    </main>
-
-
-    <!-- ================= FOOTER ================= -->
-
-    <footer>
-
-        <span>
-            © <span id="year"></span> Aditya Balotra
-        </span>
-
-        <span>
-            Built with HTML, CSS & JavaScript.
-        </span>
-
-    </footer>
-
-
-    <script src="script.js"></script>
-
+<div class="progress"><b id="bar"></b></div>
+<div class="backdrop"><div class="glow" id="glow"></div><div class="view" id="view" aria-hidden="true"><div class="cube" id="cube"></div></div></div>
+<main>
+ <header class="hero" data-x="22" data-c="var(--accent)">
+  <h1>Aditya<br>Balotra</h1>
+  <p>I build things, and I enjoy doing it.</p>
+  <p class="note">Scroll to solve the cube. There is a message locked inside it.</p>
+ </header>
+ 
+ <section class="left" data-x="23" data-c="var(--blue)">
+  <div class="panel featured" style="--c:var(--blue)">
+  <div class="title"><span class="sticker"></span><h2>MathVault</h2></div>
+  <p>A free study site for Maths Honours students at Delhi University, with past papers, notes, syllabus and video lectures in one place.</p>
+  <p>I built its backend. Made with Dhruv Arya for ARITY, Rajdhani College's maths society.</p>
+  <div class="demo">
+  <div class="sems" id="sems" role="group" aria-label="Pick a semester"></div>
+  <div class="shelf" id="shelf" aria-live="polite"></div>
+  </div>
+  <ul class="tags"><li>Python</li><li>FastAPI</li></ul>
+  <div class="links"><a href="https://mathvault.xuzu.in">Visit MathVault</a><a href="https://github.com/aditya7balotra/maths_arity">Code on GitHub</a></div>
+  </div>
+ </section>
+ <section class="right" data-x="-24" data-c="var(--red)">
+  <div class="panel " style="--c:var(--red)">
+  <div class="title"><span class="sticker"></span><h2>rubik</h2></div>
+  <p>A Rubik's cube I built in Python, with its own solver. The cube behind this page is playing one of its solutions, and these are the moves.</p>
+  <div class="demo tape" id="tape" aria-hidden="true"></div>
+  <ul class="tags"><li>Python</li></ul>
+  <div class="links"><a href="https://github.com/aditya7balotra/rubik">Code on GitHub</a></div>
+  </div>
+ </section>
+ <section class="left" data-x="23" data-c="var(--green)">
+  <div class="panel " style="--c:var(--green)">
+  <div class="title"><span class="sticker"></span><h2>IRcopy</h2></div>
+  <p>Point any remote at it and it learns the signal. Then it can replay it, like a spare remote you made yourself.</p>
+  <div class="wave">
+   <svg viewBox="0 0 480 70" preserveAspectRatio="none" aria-hidden="true"><path id="wave" fill="none" stroke="#1fd97a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+   <div><span id="sig" aria-live="polite">Signal 1 (illustration)</span><button type="button" id="press">Short press</button></div>
+  </div>
+  <ul class="tags"><li>C++</li><li>Arduino</li></ul>
+  <div class="links"><a href="https://github.com/aditya7balotra/IRcopy">Code on GitHub</a></div>
+  </div>
+ </section>
+ <section class="right" data-x="-24" data-c="var(--orange)">
+  <div class="panel " style="--c:var(--orange)">
+  <div class="title"><span class="sticker"></span><h2>androidHustle</h2></div>
+  <p>Back up your own Android phone from your computer: contacts, messages, call logs and media.</p>
+  <div class="demo">
+  <code>$ ahustle --contact --calllog</code>
+  <div class="row"><span>Contacts</span><i><b></b></i></div>
+  <div class="row"><span>Call logs</span><i><b></b></i></div>
+  <div class="bottom"><span id="bk" aria-live="polite">Ready (illustration)</span><button type="button" id="run">Run backup</button></div>
+ </section>
+ 
+ <footer data-x="0" data-y="-17" data-k=".72" data-c="var(--accent)">
+  <h2>Say hello</h2>
+  <div class="links"><a href="mailto:mr.balotra4@gmail.com">mr.balotra4@gmail.com</a><a href="https://github.com/aditya7balotra">GitHub</a><a href="https://www.threads.com/@shizax_7">Threads</a></div>
+ </footer>
+</main>
+<div class="dock"><div class="secret" id="secret"></div>
+<div class="hud"><button type="button" id="play">Play</button><span class="count" id="count">Scrambled</span><button type="button" id="next">New scramble</button></div></div>
+<script>
+const DATA={"moves":{"R":[0,1,-1],"R'":[0,1,1],"L":[0,-1,1],"L'":[0,-1,-1],"U":[1,1,-1],"U'":[1,1,1],"D":[1,-1,1],"D'":[1,-1,-1],"F":[2,1,-1],"F'":[2,1,1],"B":[2,-1,1],"B'":[2,-1,-1],"MH":[1,0,-1],"MH'":[1,0,1],"MV":[0,0,-1],"MV'":[0,0,1],"MM":[2,0,-1],"MM'":[2,0,1]},"solves":[{"scramble":"R' F' B MV' U' D' R R' MV MV' R MV MV' R' MV' L B MH MH D","solve":"F' MM' B U MH D' U MH D' MV' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' MV U MH D' MH' F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' MH U MH D' F' MM' B U MH D' F F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' F' U MH D' U MH D' U MH D' F' MM' B U MH D' F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' U MH D' U MH D' U MH D' F' MM' B U MH D' U MH D' U MH D' U MH D' F' MM' B U MH D' U MH D' U MH D' U MH D' F' MM' B U MH D' U MH D' U MH D' U MH D' MM' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' MM B L MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L' B' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' MH' L MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L' MH L' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L D' L' L' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L L D L' L' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L L U MH D' B' D F' MM' B U L D' L' R' D R L D' L' U U L D L' R' D' R L D L' U' U' U' B' MM F D' B U MH D' B F' MM' B U L D' L' R' D R L D' L' U U L D L' R' D' R L D L' U' U' U' B' MM F B' U MH D' F' MM' B U L D' L' R' D R L D' L' U U L D L' R' D' R L D L' U' U' U' B' MM F U MH D' D' B F' MM' B U L D' L' R' D R L D' L' U U L D L' R' D' R L D L' U' U' U' B' MM F B' D R' D R D' R' D R U R' D' R D R' D' R U' B' R' D R D' R' D R U R' D' R D R' D' R U' B L' B' R' D R D' R' D R U R' D' R D R' D' R U' B L B R' D R D' R' D R U R' D' R D R' D' R U' B' B' B' R' D R D' R' D R U R' D' R D R' D' R U' B B"},{"scramble":"U' F' B F B F F' L' R' U MV R D D' F' D' MV' MM B L'","solve":"F' MM' B U MH D' F' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F U MH D' U MH D' MV' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' MV U MH D' F' MM' B U MH D' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' U MH D' U MH D' U MH D' F' MM' B U MH D' F' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F U MH D' U MH D' MV' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' MV U MH D' MH F' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F MH' F' MM' B U MH D' L F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' L' U MH D' U MH D' U MH D' F' MM' B U MH D' U MH D' U MH D' U MH D' F' MM' B U MH D' U MH D' U MH D' U MH D' MM' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' MM B L MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L' B' L' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L D' L' L' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L L D MM' MM' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' MM MM U MH D' F' MM' B U L D' L' R' D R L D' L' U U L D L' R' D' R L D L' U' U' U' B' MM F U MH D' U MH D' F' MM' B U L D' L' R' D R L D' L' U U L D L' R' D' R L D L' U' U' U' B' MM F U MH D' L' L' R L D' L' R' D R L D' L' U' L D L' R' D' R L D L' U R' L L R' D R D' R' D R U R' D' R D R' D' R U' R' D R D' R' D R U R' D' R D R' D' R U' L' B' R' D R D' R' D R U R' D' R D R' D' R U' B L B' B' R' D R D' R' D R U R' D' R D R' D' R U' B B"},{"scramble":"B L' MM' MM F B' L' L' U' MH L' MM' R' L' R' MH' D F U' B'","solve":"F' MM' B U MH D' D' F F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' F' D U MH D' F' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F U MH D' F F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' F' U MH D' F' MM' B U MH D' U MH D' U MH D' U MH D' F F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' F' F' MM' B U MH D' F' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F U MH D' U MH D' U MH D' MH F' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F MH' F' MM' B U MH D' L F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' L' U MH D' U MH D' U MH D' F' MM' B U MH D' U MH D' U MH D' U MH D' F' MM' B U MH D' U MH D' U MH D' U MH D' B L MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L' B' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' MH' L MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L' MH MM' MM' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' MM MM U MH D' U MH D' F' MM' B U L D' L' R' D R L D' L' U U L D L' R' D' R L D L' U' U' U' B' MM F U MH D' B F' MM' B U L D' L' R' D R L D' L' U U L D L' R' D' R L D L' U' U' U' B' MM F B' U MH D' R' D R D' R' D R U R' D' R D R' D' R U' B R' D R D' R' D R U R' D' R D R' D' R U' B' B R' D R D' R' D R U R' D' R D R' D' R U' B' D' B' B' R' D R D' R' D R U R' D' R D R' D' R U' B B D D' B' B' R' D R D' R' D R U R' D' R D R' D' R U' B B D D B R' D R D' R' D R U R' D' R D R' D' R U' B' D'"},{"scramble":"R B' MV R MM' B L MH B D U' F L' B U' MV' F' D MV' MV'","solve":"F' MM' B U MH D' MH' F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' MH U MH D' F F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' F' U MH D' MH F' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F MH' U MH D' MH F' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F MH' F' MM' B U MH D' D' F F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' F' D U MH D' U MH D' U MH D' F' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F F' MM' B U MH D' F' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F U MH D' U MH D' MH F' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F MH' U MH D' F' MM' B U MH D' U MH D' U MH D' U MH D' F' MM' B U MH D' U MH D' U MH D' U MH D' F' MM' B U MH D' U MH D' U MH D' U MH D' MM' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' MM MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' MH L' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L MH' MH' L MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L' MH L' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L MM' MM' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' MM MM U MH D' B' D F' MM' B U L D' L' R' D R L D' L' U U L D L' R' D' R L D L' U' U' U' B' MM F D' B U MH D' U MH D' D' B F' MM' B U L D' L' R' D R L D' L' U U L D L' R' D' R L D L' U' U' U' B' MM F B' D U MH D' L' L' R L D' L' R' D R L D' L' U' L D L' R' D' R L D L' U R' L L B' R' D R D' R' D R U R' D' R D R' D' R U' B B R' D R D' R' D R U R' D' R D R' D' R U' B'"},{"scramble":"MM L B F MM' D F B D MM MV' MH' R' MM' F' B F' F' MM U","solve":"F' MM' B U MH D' F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' U MH D' L F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' L' U MH D' F' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F U MH D' MH F' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F MH' F' MM' B U MH D' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' U MH D' U MH D' MH F' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F MH' U MH D' MH F' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F MH' F' MM' B U MH D' U MH D' U MH D' U MH D' F' MM' B U MH D' U MH D' U MH D' U MH D' F' MM' B U MH D' U MH D' U MH D' U MH D' F' MM' B U MH D' U MH D' U MH D' U MH D' MM' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' MM MH L' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L MH' MH' L MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L' MH D' L' L' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L L D U MH D' B F' MM' B U L D' L' R' D R L D' L' U U L D L' R' D' R L D L' U' U' U' B' MM F B' U MH D' D' B F' MM' B U L D' L' R' D R L D' L' U U L D L' R' D' R L D L' U' U' U' B' MM F B' D U MH D' D B F' MM' B U L D' L' R' D R L D' L' U U L D L' R' D' R L D L' U' U' U' B' MM F B' D' U MH D' D B F' MM' B U L D' L' R' D R L D' L' U U L D L' R' D' R L D L' U' U' U' B' MM F B' D' L' U MV R B MV' R' F F B' B' L D' L' R' D R L D' L' U U L D L' R' D' R L D L' U' U' B B F' F' R MV B' R' MV' U' L B R' D R D' R' D R U R' D' R D R' D' R U' B' D B R' D R D' R' D R U R' D' R D R' D' R U' B' D'"},{"scramble":"F D L MV' R F' MM R' F' B' R D MH F MH' L U R' F' MM","solve":"F' MM' B U MH D' MH F' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F MH' U MH D' U MH D' D' F F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' F' D U MH D' F' MM' B U MH D' D F F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' F' D' U MH D' U MH D' D F F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' F' D' U MH D' F' MM' B U MH D' F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' U MH D' U MH D' U MH D' F' MM' B U MH D' U MH D' U MH D' U MH D' F' MM' B U MH D' U MH D' U MH D' U MH D' F' MM' B U MH D' U MH D' U MH D' U MH D' B L MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L' B' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' MH L' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L MH' L MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L' L' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L U MH D' B' D F' MM' B U L D' L' R' D R L D' L' U U L D L' R' D' R L D L' U' U' U' B' MM F D' B U MH D' B' D F' MM' B U L D' L' R' D R L D' L' U U L D L' R' D' R L D L' U' U' U' B' MM F D' B U MH D' D B F' MM' B U L D' L' R' D R L D' L' U U L D L' R' D' R L D L' U' U' U' B' MM F B' D' U MH D' D B F' MM' B U L D' L' R' D R L D' L' U U L D L' R' D' R L D L' U' U' U' B' MM F B' D' D L' L' R L D' L' R' D R L D' L' U' L D L' R' D' R L D L' U R' L L D' D L' L' R L D' L' R' D R L D' L' U' L D L' R' D' R L D L' U R' L L D' B' R' D R D' R' D R U R' D' R D R' D' R U' B B' R' D R D' R' D R U R' D' R D R' D' R U' B L' B' R' D R D' R' D R U R' D' R D R' D' R U' B L D' B' B' R' D R D' R' D R U R' D' R D R' D' R U' B B D"},{"scramble":"D MM B R' R U L D D' MM' F F' U' MM MV L MV D' L' F","solve":"F' MM' B U MH D' F' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F U MH D' MH F' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F MH' U MH D' F F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' F' U MH D' F F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' F' F' MM' B U MH D' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' U MH D' U MH D' MV MV MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' MV' MV' U MH D' MV MV MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' MV' MV' F' MM' B U MH D' U MH D' U MH D' MH F' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F MH' U MH D' MH F' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F MH' F' MM' B U MH D' U MH D' U MH D' U MH D' F' MM' B U MH D' U MH D' U MH D' U MH D' F' MM' B U MH D' U MH D' U MH D' U MH D' MM' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' MM B L MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L' B' L MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L' U MH D' U MH D' B F' MM' B U L D' L' R' D R L D' L' U U L D L' R' D' R L D L' U' U' U' B' MM F B' U MH D' F' MM' B U L D' L' R' D R L D' L' U U L D L' R' D' R L D L' U' U' U' B' MM F U MH D' D D B F' MM' B U L D' L' R' D R L D' L' U U L D L' R' D' R L D L' U' U' U' B' MM F B' D' D' D L' L' R L D' L' R' D R L D' L' U' L D L' R' D' R L D L' U R' L L D' B' R' D R D' R' D R U R' D' R D R' D' R U' B D B R' D R D' R' D R U R' D' R D R' D' R U' B' D'"},{"scramble":"R' B D' MM B' F' MM U' MV' D' MH MM' MV B MV R D' MV' MH' F","solve":"F' MM' B U MH D' MH' F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' MH U MH D' L F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' L' U MH D' MH' F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' MH U MH D' F' MM' B U MH D' L F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' L' U MH D' U MH D' MH F' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F MH' U MH D' D' F F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' F' D F' MM' B U MH D' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' U MH D' U MH D' MH' F MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F' MH U MH D' MH F' MM' MV' D MV D D MM L D' L' R' D R L D' L' U' L D L' R' D' R L D L' MM' D' D' MV' D' MV MM U' U' F MH' F' MM' B U MH D' U MH D' U MH D' U MH D' F' MM' B U MH D' U MH D' U MH D' U MH D' F' MM' B U MH D' U MH D' U MH D' U MH D' MM' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' MM MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' MH' L MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L' MH L MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L' MM' MM' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' MM MM D L' L' MM' D MM D' MM' D D MM U MM' D' D' MM D MM' D' MM U' L L D' U MH D' U MH D' U MH D' U MH D' D' L' L' R L D' L' R' D R L D' L' U' L D L' R' D' R L D L' U R' L L D L' B' R' D R D' R' D R U R' D' R D R' D' R U' B L L' B' R' D R D' R' D R U R' D' R D R' D' R U' B L B' B' R' D R D' R' D R U R' D' R D R' D' R U' B B D' B' B' R' D R D' R' D R U R' D' R D R' D' R U' B B D"}]};
+const COL=["#f8f8f5","#0047ab","#ffd500","#008a40","#c1121f","#ff6a00"];
+const NORMALS=[[0,0,1],[1,0,0],[0,0,-1],[-1,0,0],[0,-1,0],[0,1,0]];
+const FACE_CSS=["","rotateY(90deg)","rotateY(180deg)","rotateY(-90deg)","rotateX(-90deg)","rotateX(90deg)"];
+const rot=([x,y,z],a,d)=>a===0?[x,-d*z,d*y]:a===1?[d*z,y,-d*x]:[-d*y,d*x,z];
+const cube=document.getElementById("cube"),view=document.getElementById("view");
+const slots=new Map(),cubies=[];
+for(let x=-1;x<2;x++)for(let y=-1;y<2;y++)for(let z=-1;z<2;z++){
+  const el=document.createElement("div");el.className="cubie";const p=[x,y,z];
+  NORMALS.forEach((n,f)=>{
+    const face=document.createElement("div");face.className="face";
+    face.style.transform=FACE_CSS[f]+" translateZ(calc(var(--s) / 2))";
+    if(p[0]*n[0]+p[1]*n[1]+p[2]*n[2]===1){
+      const s=document.createElement("i");face.appendChild(s);
+      slots.set(p+"|"+n,{p,n,el:s,home:f,i:slots.size});
+    }
+    el.appendChild(face);
+  });
+  cube.appendChild(el);cubies.push({el,p});
+}
+const list=[...slots.values()];
+const PERM={};
+for(const [name,[a,l,d]] of Object.entries(DATA.moves)){
+  PERM[name]=list.map(({p,n})=>p[a]===l?slots.get(rot(p,a,d)+"|"+rot(n,a,d)).i:slots.get(p+"|"+n).i);
+}
+const apply=(state,m)=>{const out=new Array(54);PERM[m].forEach((to,from)=>out[to]=state[from]);return out};
+let which=0,moves,states;
+function load(i){
+  which=i;const s=DATA.solves[i];
+  let st=list.map(o=>o.home);
+  s.scramble.split(" ").forEach(m=>st=apply(st,m));
+  moves=s.solve.split(" ");states=[st];
+  moves.forEach(m=>states.push(st=apply(st,m)));
+}
+const still=matchMedia("(prefers-reduced-motion: reduce)");
+let pos=0,target=0,playing=false,lastDrawn=-1,shownState=-1;
+const MESSAGE="BUILT FOR THE JOY OF IT";
+const secret=document.getElementById("secret");
+const KEYS=["#ff3b52","#ff7a1a","#ffd500","#1fd97a","#2f7bff","#f8f8f5"];
+MESSAGE.split(" ").forEach((w,wi)=>{const g=document.createElement("span");[...w].forEach(ch=>{const i=document.createElement("i");i.textContent=ch;i.style.setProperty("--k",KEYS[wi%6]);g.appendChild(i)});secret.appendChild(g)});
+const tiles=[...secret.querySelectorAll("i")];
+secret.setAttribute("role","img");
+let unlocked=-1;
+function unlock(p){
+  const n=Math.floor(p*tiles.length+1e-6);if(n===unlocked)return;unlocked=n;
+  tiles.forEach((el,i)=>el.classList.toggle("on",i<n));
+  secret.setAttribute("aria-label",n>=tiles.length?MESSAGE:"Hidden message, "+n+" of "+tiles.length+" letters unlocked");
+}
+const tape=document.getElementById("tape");
+for(let i=0;i<7;i++)tape.appendChild(document.createElement("span"));
+function draw(){
+  const N=moves.length,k=Math.min(N,Math.floor(pos));
+  const frac=still.matches?0:pos-k;
+  if(k!==shownState){states[k].forEach((c,i)=>list[i].el.style.background=COL[c]);shownState=k}
+  const move=k<N?DATA.moves[moves[k]]:null;
+  for(const c of cubies){
+    let t="";
+    if(move&&frac&&c.p[move[0]]===move[1]){
+      const [a,,d]=move;t="rotate"+"XYZ"[a]+"("+(a===1?d:-d)*90*frac+"deg) ";
+    }
+    c.el.style.transform=t+"translate3d(calc(var(--s) * "+c.p[0]+"),calc(var(--s) * "+-c.p[1]+"),calc(var(--s) * "+c.p[2]+"))";
+  }
+  unlock(Math.min(1,pos/N));
+  [...tape.children].forEach((el,i)=>{const j=k+i-3;el.textContent=moves[j]||"";el.className=j===k?"now":""});
+  document.getElementById("bar").style.transform="scaleX("+pos/N+")";
+  document.getElementById("count").textContent=
+    k>=N?"Solved in "+N:k===0&&!frac?N+" moves to go":(k+1)+" / "+N+"\u2003"+moves[k];
+}
+const scrollPos=()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  return max>0?Math.min(1,Math.max(0,scrollY/max))*moves.length:0;
+};
+let ticking=false,prev=0;
+function tick(now){
+  const dt=Math.min(50,now-prev||16);prev=now;
+  if(playing){pos=Math.min(moves.length,pos+dt/110);if(pos>=moves.length)setPlaying(false)}
+  else{const gap=target-pos;pos=still.matches||Math.abs(gap)<.02?target:pos+gap*Math.min(1,dt/110)}
+  if(pos!==lastDrawn){draw();orient();lastDrawn=pos}
+  if(playing||pos!==target)requestAnimationFrame(tick);else ticking=false;
+}
+function wake(){if(!ticking){ticking=true;prev=0;requestAnimationFrame(tick)}}
+const playBtn=document.getElementById("play");
+function setPlaying(v){playing=v;playBtn.textContent=v?"Pause":"Play";if(!v)target=pos;wake()}
+playBtn.onclick=()=>{if(!playing&&pos>=moves.length)pos=0;setPlaying(!playing)};
+document.getElementById("next").onclick=()=>{
+  setPlaying(false);load((which+1)%DATA.solves.length);
+  shownState=lastDrawn=-1;pos=target=scrollPos();draw();
+};
+addEventListener("scroll",()=>{if(playing)setPlaying(false);target=scrollPos();wake()},{passive:true});
+addEventListener("resize",()=>{if(!playing){target=scrollPos();wake()}});
+let rx=-28,ry=-38,drag=null;
+const orient=()=>cube.style.transform="rotateX("+rx+"deg) rotateY("+(ry+(still.matches?0:pos/moves.length*360))+"deg)";
+addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&!e.target.closest(".panel,a,button,h1,h2,p,.dock")){drag=[e.clientX,e.clientY];e.preventDefault()}});
+addEventListener("pointermove",e=>{if(!drag)return;ry+=(e.clientX-drag[0])*.4;rx=Math.max(-80,Math.min(80,rx-(e.clientY-drag[1])*.4));drag=[e.clientX,e.clientY];orient()});
+addEventListener("pointerup",()=>drag=null);
+const narrow=matchMedia("(max-width: 860px)");
+let current=document.querySelector(".hero");
+function place(){
+  const {x,y,k,c}=current.dataset,m=narrow.matches,end=current.tagName==="FOOTER";
+  const tx=m?0:+x,ty=m?(end?-14:-24):+(y||0),sc=m?(end?1:.86):+(k||1);
+  view.style.transform="translate("+tx+"vw,"+ty+"vh) scale("+sc+")";
+  document.getElementById("glow").style.transform="translate("+tx+"vw,"+ty+"vh)";
+  document.body.style.setProperty("--accent",c);
+  document.body.classList.toggle("mid",current.tagName==="SECTION");
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){current=e.target;place()}}),{rootMargin:"-50% 0px -50% 0px"});
+document.querySelectorAll("[data-x]").forEach(s=>io.observe(s));
+narrow.addEventListener("change",place);
+let sig=0;
+const PULSES=[[30,8,8,8,8,22,8,8,8,22,8,22,8,8,8,8],[30,8,8,22,8,22,8,8,8,8,8,8,8,22,8,8]];
+function wave(){
+  let x=10,d="M0 60H10";
+  PULSES[sig].forEach((w,i)=>{const y=i%2?60:10;d+="V"+y+"H"+(x+=w*2.2)});
+  document.getElementById("wave").setAttribute("d",d+"V60H480");
+}
+document.getElementById("press").onclick=()=>{sig^=1;wave();document.getElementById("sig").textContent="Signal "+(sig+1)+" (illustration)"};
+const shelf=document.getElementById("shelf"),sems=document.getElementById("sems");
+function pick(n){
+  [...sems.children].forEach((b,i)=>b.setAttribute("aria-pressed",i===n-1));
+  shelf.innerHTML=["Past papers","Notes","Syllabus","Video lectures"].map(x=>"<span>Sem "+n+" "+x.toLowerCase()+"</span>").join("");
+}
+for(let n=1;n<=6;n++){const b=document.createElement("button");b.type="button";b.textContent=n;b.setAttribute("aria-label","Semester "+n);b.onclick=()=>pick(n);sems.appendChild(b)}
+pick(1);
+const run=document.getElementById("run"),bk=document.getElementById("bk");
+let timer;
+run.onclick=()=>{
+  const box=run.closest(".demo");clearTimeout(timer);box.classList.remove("run");void box.offsetWidth;box.classList.add("run");
+  bk.textContent="Copying (illustration)";timer=setTimeout(()=>bk.textContent="Done (illustration)",still.matches?0:2400);
+};
+const clock=document.getElementById("clock");
+const SEG=["M8 4H36L31 11H13Z","M38 6V42L31 37V13Z","M38 48V84L31 77V53Z","M8 86H36L31 79H13Z","M6 48V84L13 77V53Z","M6 6V42L13 37V13Z","M9 45L14 41H30L35 45L30 49H14Z"];
+const DIGITS=["abcdef","bc","abdeg","abcdg","bcfg","acdfg","acdefg","abc","abcdefg","abcdfg"];
+clock.innerHTML=[0,52,154,206].map(x=>'<g transform="translate('+x+')">'+SEG.map(d=>'<path class="seg" d="'+d+'"/>').join("")+'</g>').join("")+'<circle class="seg colon" cx="125" cy="30" r="5"/><circle class="seg colon" cx="125" cy="60" r="5"/>';
+function time(){
+  const d=new Date(),s=String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0");
+  clock.querySelectorAll("g").forEach((g,i)=>[...g.children].forEach((p,j)=>p.classList.toggle("on",DIGITS[s[i]].includes("abcdefg"[j]))));
+  clock.querySelectorAll(".colon").forEach(c=>c.classList.toggle("on",d.getSeconds()%2===0));
+}
+time();setInterval(time,1000);
+const alarmText=document.getElementById("alarm");
+let ringT;
+document.getElementById("ring").onclick=()=>{
+  clearTimeout(ringT);clock.classList.remove("ringing");clock.getBoundingClientRect();clock.classList.add("ringing");
+  alarmText.textContent="Beep beep!";ringT=setTimeout(()=>{alarmText.textContent="Your local time";clock.classList.remove("ringing")},2500);
+};
+wave();load(0);pos=target=scrollPos();draw();orient();place();
+</script>
 </body>
 </html>
+ 
