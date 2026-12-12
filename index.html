@@ -109,12 +109,12 @@ footer{padding-bottom:150px}
 <div class="progress"><b id="bar"></b></div>
 <div class="backdrop"><div class="glow" id="glow"></div><div class="view" id="view" aria-hidden="true"><div class="cube" id="cube"></div></div></div>
 <main>
- <header class="hero" data-x="22" data-c="var(--accent)">
+ <header class="hero" data-x="22" data-c="#8a6bff">
   <h1>Aditya<br>Balotra</h1>
   <p>I build things, and I enjoy doing it.</p>
   <p class="note">Scroll to solve the cube. There is a message locked inside it.</p>
  </header>
- 
+
  <section class="left" data-x="23" data-c="var(--blue)">
   <div class="panel featured" style="--c:var(--blue)">
   <div class="title"><span class="sticker"></span><h2>MathVault</h2></div>
@@ -158,9 +158,25 @@ footer{padding-bottom:150px}
   <div class="row"><span>Contacts</span><i><b></b></i></div>
   <div class="row"><span>Call logs</span><i><b></b></i></div>
   <div class="bottom"><span id="bk" aria-live="polite">Ready (illustration)</span><button type="button" id="run">Run backup</button></div>
+  </div>
+  <ul class="tags"><li>Python</li></ul>
+  <div class="links"><a href="https://github.com/aditya7balotra/androidHustle">Code on GitHub</a></div>
+  </div>
  </section>
- 
- <footer data-x="0" data-y="-17" data-k=".72" data-c="var(--accent)">
+ <section class="left" data-x="23" data-c="var(--yellow)">
+  <div class="panel " style="--c:var(--yellow)">
+  <div class="title"><span class="sticker"></span><h2>digitalClock</h2></div>
+  <p>A clock with an alarm that you control with a remote.</p>
+  <div class="demo">
+  <svg id="clock" viewBox="0 0 250 90" role="img" aria-label="Seven segment clock showing your time"></svg>
+  <div class="bottom"><span id="alarm" aria-live="polite">Your local time</span><button type="button" id="ring">Ring the alarm</button></div>
+  </div>
+  <ul class="tags"><li>C++</li><li>Arduino</li></ul>
+  <div class="links"><a href="https://github.com/aditya7balotra/digitalClock">Code on GitHub</a></div>
+  </div>
+ </section>
+
+ <footer data-x="0" data-y="-17" data-k=".72" data-c="#8a6bff">
   <h2>Say hello</h2>
   <div class="links"><a href="mailto:mr.balotra4@gmail.com">mr.balotra4@gmail.com</a><a href="https://github.com/aditya7balotra">GitHub</a><a href="https://www.threads.com/@shizax_7">Threads</a></div>
  </footer>
@@ -276,6 +292,10 @@ function place(){
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){current=e.target;place()}}),{rootMargin:"-50% 0px -50% 0px"});
 document.querySelectorAll("[data-x]").forEach(s=>io.observe(s));
 narrow.addEventListener("change",place);
+load(0);pos=target=scrollPos();draw();orient();place();
+
+// project demos come after the cube, so a failure in one cannot blank it
+try{
 let sig=0;
 const PULSES=[[30,8,8,8,8,22,8,8,8,22,8,22,8,8,8,8],[30,8,8,22,8,22,8,8,8,8,8,8,8,22,8,8]];
 function wave(){
@@ -284,23 +304,32 @@ function wave(){
   document.getElementById("wave").setAttribute("d",d+"V60H480");
 }
 document.getElementById("press").onclick=()=>{sig^=1;wave();document.getElementById("sig").textContent="Signal "+(sig+1)+" (illustration)"};
+wave();
+}catch(err){console.error(err)}
+try{
 const shelf=document.getElementById("shelf"),sems=document.getElementById("sems");
 function pick(n){
   [...sems.children].forEach((b,i)=>b.setAttribute("aria-pressed",i===n-1));
-  shelf.innerHTML=["Past papers","Notes","Syllabus","Video lectures"].map(x=>"<span>Sem "+n+" "+x.toLowerCase()+"</span>").join("");
+  shelf.replaceChildren(...["past papers","notes","syllabus","video lectures"].map(x=>{const s=document.createElement("span");s.textContent="Sem "+n+" "+x;return s}));
 }
 for(let n=1;n<=6;n++){const b=document.createElement("button");b.type="button";b.textContent=n;b.setAttribute("aria-label","Semester "+n);b.onclick=()=>pick(n);sems.appendChild(b)}
 pick(1);
+}catch(err){console.error(err)}
+try{
 const run=document.getElementById("run"),bk=document.getElementById("bk");
 let timer;
 run.onclick=()=>{
   const box=run.closest(".demo");clearTimeout(timer);box.classList.remove("run");void box.offsetWidth;box.classList.add("run");
   bk.textContent="Copying (illustration)";timer=setTimeout(()=>bk.textContent="Done (illustration)",still.matches?0:2400);
 };
+}catch(err){console.error(err)}
+try{
 const clock=document.getElementById("clock");
 const SEG=["M8 4H36L31 11H13Z","M38 6V42L31 37V13Z","M38 48V84L31 77V53Z","M8 86H36L31 79H13Z","M6 48V84L13 77V53Z","M6 6V42L13 37V13Z","M9 45L14 41H30L35 45L30 49H14Z"];
 const DIGITS=["abcdef","bc","abdeg","abcdg","bcfg","acdfg","acdefg","abc","abcdefg","abcdfg"];
-clock.innerHTML=[0,52,154,206].map(x=>'<g transform="translate('+x+')">'+SEG.map(d=>'<path class="seg" d="'+d+'"/>').join("")+'</g>').join("")+'<circle class="seg colon" cx="125" cy="30" r="5"/><circle class="seg colon" cx="125" cy="60" r="5"/>';
+const svg=(tag,attrs)=>{const el=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const k in attrs)el.setAttribute(k,attrs[k]);return el};
+for(const x of [0,52,154,206]){const g=svg("g",{transform:"translate("+x+")"});SEG.forEach(d=>g.appendChild(svg("path",{class:"seg",d})));clock.appendChild(g)}
+for(const cy of [30,60])clock.appendChild(svg("circle",{class:"seg colon",cx:125,cy,r:5}));
 function time(){
   const d=new Date(),s=String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0");
   clock.querySelectorAll("g").forEach((g,i)=>[...g.children].forEach((p,j)=>p.classList.toggle("on",DIGITS[s[i]].includes("abcdefg"[j]))));
@@ -313,8 +342,7 @@ document.getElementById("ring").onclick=()=>{
   clearTimeout(ringT);clock.classList.remove("ringing");clock.getBoundingClientRect();clock.classList.add("ringing");
   alarmText.textContent="Beep beep!";ringT=setTimeout(()=>{alarmText.textContent="Your local time";clock.classList.remove("ringing")},2500);
 };
-wave();load(0);pos=target=scrollPos();draw();orient();place();
+}catch(err){console.error(err)}
 </script>
 </body>
 </html>
- 
