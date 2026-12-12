@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Crect width='3' height='3' fill='%23000'/%3E%3Crect x='.1' y='.1' width='.8' height='.8' fill='%230047ab'/%3E%3Crect x='1.1' y='1.1' width='.8' height='.8' fill='%23ffd500'/%3E%3Crect x='2.1' y='2.1' width='.8' height='.8' fill='%23c1121f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0d0b26;--ink:#f4f3ff;--soft:#b9b6dc;--blue:#2f7bff;--red:#ff3b52;--green:#1fd97a;--orange:#ff7a1a;--yellow:#ffd500;--accent:#8a6bff;
 --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif}
@@ -104,10 +104,62 @@ footer{padding-bottom:150px}
 @media (max-width:860px){.secret{gap:6px;max-width:94vw}body.mid .hud{display:none}.secret i{width:12px;height:16px;font-size:.65rem}.hero{padding-bottom:140px}}
 @media (prefers-reduced-motion:reduce){.secret i,.shelf span,#clock{animation:none!important}}
 </style>
+<style>
+:root{--bg:#8fd8ff;--ink:#1f2352;--soft:#353b73;--blue:#2f7bff;--red:#ff4d5e;--green:#22c96f;--orange:#ff8a1f;--yellow:#ffd21f;
+--display:"Fredoka",system-ui,sans-serif;--body:"Nunito",system-ui,sans-serif}
+html{background:var(--bg)}
+body{color:var(--ink);font-weight:600}
+h1,h2{font-weight:700;letter-spacing:0;line-height:.95;text-shadow:none}
+h1{color:#fff;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;filter:drop-shadow(0 8px 0 #1f235244);line-height:1}
+h2{font-size:clamp(2rem,3.6vw,3rem)}
+:focus-visible{outline:4px solid var(--ink)}
+.glow{display:none}
+.backdrop{background:radial-gradient(ellipse 75% 34% at 18% 112%,#5fd36a 98%,#0000),radial-gradient(ellipse 80% 30% at 85% 112%,#43bf5a 98%,#0000),linear-gradient(#7fd0ff,#cdefff)}
+.backdrop::before{content:"";position:absolute;right:5%;top:6%;width:110px;aspect-ratio:1;border-radius:50%;background:#ffd21f;border:4px solid var(--ink)}
+.cloud{position:absolute;width:170px;height:52px;border-radius:99px;background:#fff;animation:drift 26s ease-in-out infinite alternate}
+.cloud::before,.cloud::after{content:"";position:absolute;border-radius:50%;background:#fff;bottom:14px}
+.cloud::before{width:76px;height:76px;left:26px}.cloud::after{width:56px;height:56px;left:88px}
+@keyframes drift{to{transform:translateX(90px)}}
+.face{background:#1f2352;border-radius:16%;padding:5%}
+.face i{border-radius:22%;box-shadow:inset 0 -6px 0 #00000026,inset 0 7px 0 #ffffff59}
+.hero p,.hero .note{color:var(--ink)}
+.hero .note{background:#fff;border:3px solid var(--ink);border-radius:22px 22px 22px 4px;padding:12px 18px;box-shadow:0 6px 0 var(--ink)}
+.panel,.panel.featured{position:relative;background:color-mix(in srgb,var(--c) 20%,#fff);border:4px solid var(--ink);border-radius:26px;box-shadow:0 12px 0 var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none}
+.panel::before{content:"";position:absolute;left:34px;bottom:100%;width:204px;height:18px;background:radial-gradient(ellipse 0 0,#0000,#0000);}
+.studs{position:absolute;left:30px;bottom:100%;display:flex;gap:22px}
+.studs i{width:52px;height:20px;background:var(--c);border:4px solid var(--ink);border-bottom:0;border-radius:12px 12px 0 0}
+.sticker{border:4px solid var(--ink);box-shadow:inset 0 5px 0 #ffffff66;transform:rotate(-10deg)}
+.tags li{background:#fff;border:3px solid var(--ink);font-weight:700}
+.links a,button{background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);font-weight:800;font-family:var(--display);font-size:1rem;transition:transform .12s,box-shadow .12s}
+.links a:first-child,footer .links a:first-child{background:var(--c,var(--yellow));color:var(--ink);border-color:var(--ink)}
+footer .links a{background:#fff}
+.links a:hover,button:hover{background:var(--yellow);border-color:var(--ink);color:var(--ink);transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
+.links a:active,button:active{transform:translateY(5px) scale(1.04,.94);box-shadow:0 0 0 var(--ink)}
+.demo,pre{background:#fff;border:3px solid var(--ink);color:var(--ink)}
+.demo code{color:var(--ink);font-weight:700}
+.sems button{box-shadow:0 3px 0 var(--ink)}
+.sems button[aria-pressed=true]{background:var(--blue);color:#fff}
+.shelf span,.tape span{background:#e8ecff;color:var(--ink)}
+.tape span.now{background:var(--red);color:var(--ink);transform:translateY(-3px)}
+.row i{background:#e8ecff}
+.wave,.demo:has(#clock){background:#1f2352;color:#fff}
+.demo:has(#clock) .bottom{color:#fff}
+#clock .seg{fill:#ffffff17}#clock .seg.on{fill:var(--yellow)}
+.progress{height:12px;background:#fff;border-bottom:3px solid var(--ink)}
+.progress b{background:repeating-linear-gradient(90deg,var(--red) 0 40px,var(--orange) 40px 80px,var(--yellow) 80px 120px,var(--green) 120px 160px,var(--blue) 160px 200px)}
+.hud{background:#fff;border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink)}
+.count{font-weight:800}
+.secret{background:none;gap:12px}
+.secret i{background:#fff;color:transparent;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);width:19px;height:23px;font-weight:700;font-size:.85rem}
+.secret i.on{background:var(--k);color:var(--ink)}
+footer h2{text-shadow:none}
+@media (max-width:860px){h1{-webkit-text-stroke-width:7px}.studs i{width:40px}.secret{gap:6px}.secret i{width:13px;height:18px;font-size:.66rem;border-width:1.5px}.backdrop::before{width:64px}.panel,.panel.featured{box-shadow:0 8px 0 var(--ink)}}
+@media (prefers-reduced-motion:reduce){.cloud{animation:none}}
+</style>
 </head>
 <body>
 <div class="progress"><b id="bar"></b></div>
-<div class="backdrop"><div class="glow" id="glow"></div><div class="view" id="view" aria-hidden="true"><div class="cube" id="cube"></div></div></div>
+<div class="backdrop"><div class="glow" id="glow"></div><span class="cloud" style="left:6%;top:9%"></span><span class="cloud" style="left:55%;top:4%;animation-delay:-9s;scale:.7"></span><span class="cloud" style="left:38%;top:72%;animation-delay:-17s;scale:.85"></span><div class="view" id="view" aria-hidden="true"><div class="cube" id="cube"></div></div></div>
 <main>
  <header class="hero" data-x="22" data-c="#8a6bff">
   <h1>Aditya<br>Balotra</h1>
@@ -117,6 +169,7 @@ footer{padding-bottom:150px}
 
  <section class="left" data-x="23" data-c="var(--blue)">
   <div class="panel featured" style="--c:var(--blue)">
+  <span class="studs" aria-hidden="true"><i></i><i></i><i></i></span>
   <div class="title"><span class="sticker"></span><h2>MathVault</h2></div>
   <p>A free study site for Maths Honours students at Delhi University, with past papers, notes, syllabus and video lectures in one place.</p>
   <p>I built its backend. Made with Dhruv Arya for ARITY, Rajdhani College's maths society.</p>
@@ -130,6 +183,7 @@ footer{padding-bottom:150px}
  </section>
  <section class="right" data-x="-24" data-c="var(--red)">
   <div class="panel " style="--c:var(--red)">
+  <span class="studs" aria-hidden="true"><i></i><i></i><i></i></span>
   <div class="title"><span class="sticker"></span><h2>rubik</h2></div>
   <p>A Rubik's cube I built in Python, with its own solver. The cube behind this page is playing one of its solutions, and these are the moves.</p>
   <div class="demo tape" id="tape" aria-hidden="true"></div>
@@ -139,6 +193,7 @@ footer{padding-bottom:150px}
  </section>
  <section class="left" data-x="23" data-c="var(--green)">
   <div class="panel " style="--c:var(--green)">
+  <span class="studs" aria-hidden="true"><i></i><i></i><i></i></span>
   <div class="title"><span class="sticker"></span><h2>IRcopy</h2></div>
   <p>Point any remote at it and it learns the signal. Then it can replay it, like a spare remote you made yourself.</p>
   <div class="wave">
@@ -151,6 +206,7 @@ footer{padding-bottom:150px}
  </section>
  <section class="right" data-x="-24" data-c="var(--orange)">
   <div class="panel " style="--c:var(--orange)">
+  <span class="studs" aria-hidden="true"><i></i><i></i><i></i></span>
   <div class="title"><span class="sticker"></span><h2>androidHustle</h2></div>
   <p>Back up your own Android phone from your computer: contacts, messages, call logs and media.</p>
   <div class="demo">
@@ -165,6 +221,7 @@ footer{padding-bottom:150px}
  </section>
  <section class="left" data-x="23" data-c="var(--yellow)">
   <div class="panel " style="--c:var(--yellow)">
+  <span class="studs" aria-hidden="true"><i></i><i></i><i></i></span>
   <div class="title"><span class="sticker"></span><h2>digitalClock</h2></div>
   <p>A clock with an alarm that you control with a remote.</p>
   <div class="demo">
